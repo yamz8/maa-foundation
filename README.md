@@ -1,9 +1,66 @@
-# maa-foundation
+### MAA Foundation
 
-This is a Next.js application generated with
-[Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+The MAA Foundation is a practical playbook and reference for building agent‑native organizations — where humans and autonomous/AI agents operate together with safety, measurability, and clear ownership. This site hosts the documentation, checklists, and patterns referenced in “From MBA to MAA: Structuring an Agent‑Native Company.”
 
-Run development server:
+This work is inspired by and adapted from the blog post published on [yamz8.com](https://www.yamz8.com/):
+
+- [From MBA to MAA: Structuring an Agent‑Native Company](https://www.yamz8.com/blog/from-mba-to-maa-structuring-an-agent-native-company)
+
+### What is MAA?
+
+- **Focus**: Make agents first‑class colleagues with identity, scope, and owners.
+- **Product mindset**: Treat prompts, tools, and policies as versioned product.
+- **Safety by default**: Guardrails, observability, and provenance built‑in.
+- **Outcome‑oriented**: Optimize cycle time, quality, cost, and trust.
+
+### Why now
+
+Agents can already execute bounded workflows (support triage, data QA, marketing ops, basic engineering chores). The bottleneck is organizational design — ownership, guardrails, and measurement — not raw capability.
+
+### Roles (minimal RACI)
+
+- **Agent Product Manager (APM)**: Problem, KPIs, data contracts, rollout
+- **Agent Reliability Engineer (ARE)**: Build, test, deploy; runtime, tracing, SLOs
+- **Policy & Safety Lead (PSL)**: Safeguards, incident review, approvals
+- **Data Steward (DS)**: Data quality, access, retention, lineage
+- **Domain Sponsor**: Scope, budgets, outcomes
+
+### Architecture: Four Layers
+
+1. **Intent & Policy**: goals, constraints, compliance, approvals
+2. **Planning & Reasoning**: decomposition, tool selection, memory, critique
+3. **Action & Tools**: connectors, functions, RAG, transactions
+4. **Observability & Control**: tracing, metrics, cost, drift, human‑in‑the‑loop
+
+### Lifecycle
+
+1. Define the job (boundaries, success metrics, failure modes)
+2. Simulate (replay real data, adversarial prompts, policy edge cases)
+3. Pilot (staged envs, kill‑switches, feedback loops)
+4. Operate (SLOs, on‑call, budgets, continuous eval, drift alerts)
+5. Improve (post‑incident reviews, dataset curation, tool hardening)
+
+### Guardrails & Governance
+
+- **Identity**: stable IDs, signed actions, audit trails
+- **Authorization**: least‑privilege, time‑boxed scopes, JIT elevation
+- **Policy**: allow/deny lists, redaction, content/action policies
+- **Approvals**: human checkpoints for irreversible/costly ops
+- **Provenance**: attach intent, inputs, model/tool versions to every action
+
+### Capability Map
+
+| Layer            | Capabilities                           | Primary Owner |
+| ---------------- | --------------------------------------- | ------------- |
+| Intent & Policy  | Goals, constraints, approvals           | APM / PSL     |
+| Planning         | Decomposition, tool choice, memory      | ARE           |
+| Action & Tools   | Connectors, RAG, transactions           | ARE           |
+| Observability    | Tracing, evals, cost, drift             | ARE           |
+| Governance       | Identity, authZ, provenance             | PSL           |
+
+### Getting started (docs site)
+
+This repository is a Next.js site (Fumadocs) that hosts the MAA documentation.
 
 ```bash
 npm run dev
@@ -13,33 +70,22 @@ pnpm dev
 yarn dev
 ```
 
-Open http://localhost:3000 with your browser to see the result.
+Then open `http://localhost:3000`.
 
-## Explore
+### Project structure highlights
 
-In the project, you can see:
+- `app/(home)`: Landing and other pages
+- `app/docs`: Documentation layout and pages
+- `app/api/search/route.ts`: Search API route handler
+- `lib/source.ts`: Content source adapter, see `loader()` API
+- `lib/layout.shared.tsx`: Shared options for layouts
 
-- `lib/source.ts`: Code for content source adapter, [`loader()`](https://fumadocs.dev/docs/headless/source-api) provides the interface to access your content.
-- `lib/layout.shared.tsx`: Shared options for layouts, optional but preferred to keep.
+### Contributing
 
-| Route                     | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| `app/(home)`              | The route group for your landing page and other pages. |
-| `app/docs`                | The documentation layout and pages.                    |
-| `app/api/search/route.ts` | The Route Handler for search.                          |
+- **Issues & ideas**: Open an issue in `yamz8/maa-foundation`.
+- **Content**: Propose changes to docs under `content/docs`.
 
-### Fumadocs MDX
+### Related reading
 
-A `source.config.ts` config file has been included, you can customise different options like frontmatter schema.
-
-Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
-
-## Learn More
-
-To learn more about Next.js and Fumadocs, take a look at the following
-resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-  features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Fumadocs](https://fumadocs.vercel.app) - learn about Fumadocs
+- [From MBA to MAA: Structuring an Agent‑Native Company](https://www.yamz8.com/blog/from-mba-to-maa-structuring-an-agent-native-company)
+- [yamz8.com — Blog and portfolio](https://www.yamz8.com/)
